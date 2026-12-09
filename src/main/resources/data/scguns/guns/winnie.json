@@ -52,7 +52,7 @@
     "ejectsCasing": true,
     "gravity": false,
     "item": "scguns:compact_copper_round",
-    "casingType": "scguns:medium_copper_casing",
+    "casingType": "scguns:small_copper_casing",
     "casingParticle": "scguns:copper_casing",
     "damageFalloffStart": 22,
     "damageFalloffEnd": 55,
