@@ -24,7 +24,7 @@ public class ExoSuitPowerManager {
 
     private static final String POWER_STATES_TAG = "ExoSuitPowerStates";
 
-    private static final Map<UUID, Map<String, Integer>> playerCooldowns = new HashMap<>();
+    private static final Map<UUID, Map<String, Long>> playerCooldowns = new HashMap<>();
 
     public static boolean consumeEnergy(Player player, String upgradeType, int energyRequired) {
         ItemStack chestplate = getEquippedChestplate(player);
@@ -147,12 +147,12 @@ public class ExoSuitPowerManager {
      */
     public static boolean canConsumeEnergy(Player player, String upgradeType, int cooldownTicks) {
         UUID playerId = player.getUUID();
-        Map<String, Integer> upgradeCooldowns = playerCooldowns.computeIfAbsent(playerId, k -> new HashMap<>());
+        Map<String, Long> upgradeCooldowns = playerCooldowns.computeIfAbsent(playerId, k -> new HashMap<>());
 
-        int lastConsumption = upgradeCooldowns.getOrDefault(upgradeType, -cooldownTicks);
-        int currentTick = player.tickCount;
+        Long lastConsumption = upgradeCooldowns.get(upgradeType);
+        long currentTick = player.level().getGameTime();
 
-        if (currentTick - lastConsumption >= cooldownTicks) {
+        if (lastConsumption == null || currentTick < lastConsumption || currentTick - lastConsumption >= cooldownTicks) {
             upgradeCooldowns.put(upgradeType, currentTick);
             return true;
         }
@@ -260,6 +260,13 @@ public class ExoSuitPowerManager {
      */
     public static void cleanupPlayerData(UUID playerId) {
         playerCooldowns.remove(playerId);
+    }
+
+    /**
+     * Clear all cached cooldown data when the server stops
+     */
+    public static void clearAllPlayerData() {
+        playerCooldowns.clear();
     }
 
     /**

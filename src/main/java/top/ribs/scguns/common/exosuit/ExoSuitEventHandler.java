@@ -5,6 +5,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import top.ribs.scguns.Reference;
 import top.ribs.scguns.item.animated.ExoSuitItem;
@@ -56,6 +57,14 @@ public class ExoSuitEventHandler {
         }
         ExoSuitPowerManager.cleanupPlayerData(event.getEntity().getUUID());
         ExoSuitFlightHandler.cleanupPlayerData(event.getEntity().getUUID());
+    }
+
+    /**
+     * Clear cached power cooldown data when the server stops
+     */
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        ExoSuitPowerManager.clearAllPlayerData();
     }
 
     /**

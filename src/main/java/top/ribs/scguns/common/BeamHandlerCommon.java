@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -41,6 +42,7 @@ public class BeamHandlerCommon {
         private static int nextBreakerId = 1;
         private static final long RESET_TIMEOUT = 1000;
         private static final double GLASS_PENETRATION_DAMAGE_REDUCTION = 0.15;
+        private static final TagKey<Block> GLASS_BLOCKS_TAG = BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "glass_blocks"));
 
         private static class MiningProgress {
             float progress;
@@ -203,7 +205,7 @@ public class BeamHandlerCommon {
         }
 
         private static boolean isGlassBlock(BlockState state) {
-            return state.is(BlockTags.create(ResourceLocation.fromNamespaceAndPath("forge", "glass"))) ||
+            return state.is(GLASS_BLOCKS_TAG) ||
                     state.is(Blocks.GLASS) ||
                     state.is(Blocks.GLASS_PANE) ||
                     state.is(Blocks.TINTED_GLASS);
